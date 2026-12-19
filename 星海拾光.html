@@ -783,6 +783,11 @@ dialog:has(.saveSheet){width:min(392px,92vw);max-height:92dvh;background:radial-
 .saveSheet button[aria-disabled=true]{opacity:.55;cursor:progress}
 .saveSheet .sourceLink{margin:12px 0 0;color:#b8c8df;font-size:12px;text-align:center;text-decoration:none}
 .saveSheet .sourceLink:hover{color:var(--gold)}
+#savePreview img{display:block;max-width:100%;max-height:36vh;max-height:36dvh;margin:auto;border-radius:10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#savePreview small{text-align:center;margin:10px 0;color:var(--gold);font-size:13px}
+#savePreview :is(button,a){justify-content:center;min-height:44px;margin:9px 0 0;padding:9px}
+#savePreview #shareImage,#savePreview #shareImage[hidden]+a{color:#1d1914;background:var(--gold)}
+#savePreview #chooseSize{color:#c7d3e4;font-size:14px;border:0;background:none;margin:2px 0 0}
 #saveStatus:not(:empty){text-align:center;font-size:13px;line-height:1.6;color:var(--gold);margin-top:14px}
 @media(max-width:360px),(max-height:520px){
  .sheet:has(.saveSheet){padding:20px}
@@ -978,11 +983,20 @@ dialog:has(.saveSheet){width:min(392px,92vw);max-height:92dvh;background:radial-
  <div class="saveSheet">
   <h2>导出图片</h2>
   <div id="sceneName"></div>
-  <button data-size="phone"><svg aria-hidden="true"><use href="#ic-phone"/></svg><span>手机壁纸<small>2160 × 4680 · JPG</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></button>
-  <button data-size="desktop"><svg aria-hidden="true"><use href="#ic-desktop"/></svg><span>电脑壁纸<small>3840 × 2160 · JPG</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></button>
-  <div id="original">
-   <a download="韦斯特隆德2-ESA-Webb-potm2512a.tif" href="assets/韦斯特隆德2-ESA-Webb-potm2512a.tif"><svg aria-hidden="true"><use href="#ic-field"/></svg><span>原始影像<small>完整星团 · TIFF · 98.6 MB</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></a>
-   <a class="sourceLink" href="https://esawebb.org/media/archives/images/original/potm2512a.tif">从 ESA 官网下载原图 ↗</a>
+  <div id="saveOptions">
+   <button data-size="phone"><svg aria-hidden="true"><use href="#ic-phone"/></svg><span>手机壁纸<small>2160 × 4680 · JPG</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></button>
+   <button data-size="desktop"><svg aria-hidden="true"><use href="#ic-desktop"/></svg><span>电脑壁纸<small>3840 × 2160 · JPG</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></button>
+   <div id="original">
+    <a download="韦斯特隆德2-ESA-Webb-potm2512a.tif" href="assets/韦斯特隆德2-ESA-Webb-potm2512a.tif"><svg aria-hidden="true"><use href="#ic-field"/></svg><span>原始影像<small>完整星团 · TIFF · 98.6 MB</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></a>
+    <a class="sourceLink" href="https://esawebb.org/media/archives/images/original/potm2512a.tif">从 ESA 官网下载原图 ↗</a>
+   </div>
+  </div>
+  <div id="savePreview" hidden>
+   <img alt="高清壁纸预览">
+   <small>长按图片保存，或下载文件。</small>
+   <button id="shareImage" hidden>系统分享</button>
+   <a id="downloadImage" download>下载 JPG 文件</a>
+   <button id="chooseSize">重新选择尺寸</button>
   </div>
   <div role="status" id="saveStatus"></div>
  </div>
@@ -4026,8 +4040,25 @@ requestAnimationFrame(play)
    sheet('#saveSheet')
    $('#sceneName').textContent=view.name
    $('#original').hidden=!view.original
-   const panel=$('.saveSheet'),status=$('#saveStatus'),choices=all('.saveSheet button')
+   const panel=$('.saveSheet'),status=$('#saveStatus'),choices=all('#saveOptions button')
+   const options=$('#saveOptions'),preview=$('#savePreview'),image=$('#savePreview img')
+   const download=$('#downloadImage'),share=$('#shareImage'),dialog=$('dialog')
+   const touch=navigator.maxTouchPoints>0||matchMedia('(any-pointer: coarse)').matches
    let exporting=false
+   function clearPreview(){
+     if(image.src)URL.revokeObjectURL(image.src)
+     image.removeAttribute('src')
+     download.removeAttribute('href')
+     share.onclick=null
+     preview.hidden=true
+     options.hidden=false
+     status.textContent=''
+   }
+   dialog.addEventListener('close',clearPreview,{once:true})
+   $('#chooseSize').onclick=()=>{
+     clearPreview()
+     choices[0].focus()
+   }
    for(const choice of choices)choice.onclick=async()=>{
      if(exporting)return
      exporting=true
@@ -4037,12 +4068,37 @@ requestAnimationFrame(play)
      try{
        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
        const blob=await render(view,mobile)
-       if(!panel.isConnected||!$('dialog').open)return
-       const link=document.createElement('a'),url=URL.createObjectURL(blob)
-       link.href=url;link.download='星海拾光-'+view.name+'-'+(mobile?'手机':'电脑')+'.jpg'
-       link.hidden=true;panel.append(link);link.click();link.remove()
-       setTimeout(()=>URL.revokeObjectURL(url),60000)
-       status.textContent='壁纸已生成，请在浏览器下载中查看。'
+       if(!panel.isConnected||!dialog.open)return
+       const url=URL.createObjectURL(blob)
+       download.href=url
+       download.download='星海拾光-'+view.name+'-'+(mobile?'手机':'电脑')+'.jpg'
+       if(!touch){
+         download.click()
+         setTimeout(()=>URL.revokeObjectURL(url),60000)
+         status.textContent='已请求下载，请查看浏览器的下载列表。'
+         return
+       }
+       image.src=url
+       image.alt=view.name+'壁纸预览'
+       options.hidden=true
+       preview.hidden=false
+       status.textContent=''
+       share.hidden=true
+       if(navigator.share&&navigator.canShare){
+         const files=[new File([blob],download.download,{type:blob.type})]
+         if(navigator.canShare({files})){
+           share.hidden=false
+           share.onclick=async()=>{
+             status.textContent=''
+             try{await navigator.share({files})}
+             catch(error){
+               if(error.name!=='AbortError'&&image.src===url)status.textContent='无法打开分享菜单，请长按图片保存或下载文件。'
+             }
+           }
+         }
+       }
+       dialog.scrollTop=0
+       ;(share.hidden?download:share).focus({preventScroll:true})
      }catch(error){
        console.error(error)
        status.textContent='壁纸生成失败，请稍后重试或换用其他浏览器。'

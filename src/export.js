@@ -134,8 +134,25 @@
    sheet('#saveSheet')
    $('#sceneName').textContent=view.name
    $('#original').hidden=!view.original
-   const panel=$('.saveSheet'),status=$('#saveStatus'),choices=all('.saveSheet button')
+   const panel=$('.saveSheet'),status=$('#saveStatus'),choices=all('#saveOptions button')
+   const options=$('#saveOptions'),preview=$('#savePreview'),image=$('#savePreview img')
+   const download=$('#downloadImage'),share=$('#shareImage'),dialog=$('dialog')
+   const touch=navigator.maxTouchPoints>0||matchMedia('(any-pointer: coarse)').matches
    let exporting=false
+   function clearPreview(){
+     if(image.src)URL.revokeObjectURL(image.src)
+     image.removeAttribute('src')
+     download.removeAttribute('href')
+     share.onclick=null
+     preview.hidden=true
+     options.hidden=false
+     status.textContent=''
+   }
+   dialog.addEventListener('close',clearPreview,{once:true})
+   $('#chooseSize').onclick=()=>{
+     clearPreview()
+     choices[0].focus()
+   }
    for(const choice of choices)choice.onclick=async()=>{
      if(exporting)return
      exporting=true
@@ -145,12 +162,37 @@
      try{
        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
        const blob=await render(view,mobile)
-       if(!panel.isConnected||!$('dialog').open)return
-       const link=document.createElement('a'),url=URL.createObjectURL(blob)
-       link.href=url;link.download='星海拾光-'+view.name+'-'+(mobile?'手机':'电脑')+'.jpg'
-       link.hidden=true;panel.append(link);link.click();link.remove()
-       setTimeout(()=>URL.revokeObjectURL(url),60000)
-       status.textContent='壁纸已生成，请在浏览器下载中查看。'
+       if(!panel.isConnected||!dialog.open)return
+       const url=URL.createObjectURL(blob)
+       download.href=url
+       download.download='星海拾光-'+view.name+'-'+(mobile?'手机':'电脑')+'.jpg'
+       if(!touch){
+         download.click()
+         setTimeout(()=>URL.revokeObjectURL(url),60000)
+         status.textContent='已请求下载，请查看浏览器的下载列表。'
+         return
+       }
+       image.src=url
+       image.alt=view.name+'壁纸预览'
+       options.hidden=true
+       preview.hidden=false
+       status.textContent=''
+       share.hidden=true
+       if(navigator.share&&navigator.canShare){
+         const files=[new File([blob],download.download,{type:blob.type})]
+         if(navigator.canShare({files})){
+           share.hidden=false
+           share.onclick=async()=>{
+             status.textContent=''
+             try{await navigator.share({files})}
+             catch(error){
+               if(error.name!=='AbortError'&&image.src===url)status.textContent='无法打开分享菜单，请长按图片保存或下载文件。'
+             }
+           }
+         }
+       }
+       dialog.scrollTop=0
+       ;(share.hidden?download:share).focus({preventScroll:true})
      }catch(error){
        console.error(error)
        status.textContent='壁纸生成失败，请稍后重试或换用其他浏览器。'

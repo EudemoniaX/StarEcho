@@ -193,11 +193,20 @@
  <div class="saveSheet">
   <h2>导出图片</h2>
   <div id="sceneName"></div>
-  <button data-size="phone"><svg aria-hidden="true"><use href="#ic-phone"/></svg><span>手机壁纸<small>2160 × 4680 · JPG</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></button>
-  <button data-size="desktop"><svg aria-hidden="true"><use href="#ic-desktop"/></svg><span>电脑壁纸<small>3840 × 2160 · JPG</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></button>
-  <div id="original">
-   <a download="韦斯特隆德2-ESA-Webb-potm2512a.tif" href="韦斯特隆德2-ESA-Webb-potm2512a.tif"><svg aria-hidden="true"><use href="#ic-field"/></svg><span>原始影像<small>完整星团 · TIFF · 98.6 MB</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></a>
-   <a class="sourceLink" href="https://esawebb.org/media/archives/images/original/potm2512a.tif">从 ESA 官网下载原图 ↗</a>
+  <div id="saveOptions">
+   <button data-size="phone"><svg aria-hidden="true"><use href="#ic-phone"/></svg><span>手机壁纸<small>2160 × 4680 · JPG</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></button>
+   <button data-size="desktop"><svg aria-hidden="true"><use href="#ic-desktop"/></svg><span>电脑壁纸<small>3840 × 2160 · JPG</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></button>
+   <div id="original">
+    <a download="韦斯特隆德2-ESA-Webb-potm2512a.tif" href="韦斯特隆德2-ESA-Webb-potm2512a.tif"><svg aria-hidden="true"><use href="#ic-field"/></svg><span>原始影像<small>完整星团 · TIFF · 98.6 MB</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></a>
+    <a class="sourceLink" href="https://esawebb.org/media/archives/images/original/potm2512a.tif">从 ESA 官网下载原图 ↗</a>
+   </div>
+  </div>
+  <div id="savePreview" hidden>
+   <img alt="高清壁纸预览">
+   <small>长按图片保存，或下载文件。</small>
+   <button id="shareImage" hidden>系统分享</button>
+   <a id="downloadImage" download>下载 JPG 文件</a>
+   <button id="chooseSize">重新选择尺寸</button>
   </div>
   <div role="status" id="saveStatus"></div>
  </div>
