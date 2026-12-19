@@ -136,11 +136,25 @@
    $('#original').hidden=!view.original
    const panel=$('.saveSheet'),status=$('#saveStatus'),choices=all('#saveOptions button')
    const options=$('#saveOptions'),preview=$('#savePreview'),image=$('#savePreview img')
-   const download=$('#downloadImage'),share=$('#shareImage'),dialog=$('dialog')
+   const download=$('#downloadImage'),original=$('#openImage'),share=$('#shareImage'),dialog=$('dialog')
    const touch=navigator.maxTouchPoints>0||matchMedia('(any-pointer: coarse)').matches
-   let exporting=false
+   let exporting=false,press
+   image.onpointerdown=e=>{
+     press=e.pointerType==='touch'&&e.isPrimary?e:null
+   }
+   image.oncontextmenu=image.onpointercancel=image.onpointerleave=()=>{press=null}
+   image.onpointerup=e=>{
+     const start=press
+     press=null
+     if(!start||start.pointerId!==e.pointerId||e.timeStamp-start.timeStamp<600)return
+     if(Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>12)return
+     if(share.hidden)original.click()
+     else share.click()
+   }
    function clearPreview(){
-     if(image.src)URL.revokeObjectURL(image.src)
+     press=null
+     if(original.href)URL.revokeObjectURL(original.href)
+     original.removeAttribute('href')
      image.removeAttribute('src')
      download.removeAttribute('href')
      share.onclick=null
@@ -162,6 +176,12 @@
      try{
        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
        const blob=await render(view,mobile)
+       // Some mobile image menus cannot save blob URLs directly.
+       const previewSrc=touch&&await new Promise(resolve=>{
+         const reader=new FileReader()
+         reader.onloadend=()=>resolve(reader.result)
+         reader.readAsDataURL(blob)
+       })
        if(!panel.isConnected||!dialog.open)return
        const url=URL.createObjectURL(blob)
        download.href=url
@@ -172,7 +192,8 @@
          status.textContent='已请求下载，请查看浏览器的下载列表。'
          return
        }
-       image.src=url
+       original.href=url
+       image.src=previewSrc||url
        image.alt=view.name+'壁纸预览'
        options.hidden=true
        preview.hidden=false
@@ -186,7 +207,7 @@
              status.textContent=''
              try{await navigator.share({files})}
              catch(error){
-               if(error.name!=='AbortError'&&image.src===url)status.textContent='无法打开分享菜单，请长按图片保存或下载文件。'
+               if(error.name!=='AbortError'&&original.href===url)status.textContent='无法打开分享菜单，请打开原图或下载文件。'
              }
            }
          }

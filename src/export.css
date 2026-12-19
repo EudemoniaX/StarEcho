@@ -13,9 +13,10 @@ dialog:has(.saveSheet){width:min(392px,92vw);max-height:92dvh;background:radial-
 .saveSheet button[aria-disabled=true]{opacity:.55;cursor:progress}
 .saveSheet .sourceLink{margin:12px 0 0;color:#b8c8df;font-size:12px;text-align:center;text-decoration:none}
 .saveSheet .sourceLink:hover{color:var(--gold)}
-#savePreview img{display:block;max-width:100%;max-height:36vh;max-height:36dvh;margin:auto;border-radius:10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
-#savePreview small{text-align:center;margin:10px 0;color:var(--gold);font-size:13px}
-#savePreview :is(button,a){justify-content:center;min-height:44px;margin:9px 0 0;padding:9px}
+#savePreview img{display:block;max-width:100%;max-height:36vh;max-height:36dvh;margin:auto;border-radius:10px;-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}
+#savePreview small{text-align:center;margin:0;color:#c7d3e4;font-size:13px}
+#openImage{display:inline-block;margin:0;padding:0 5px;line-height:44px;font-size:14px}
+#savePreview :is(button,a[download]){justify-content:center;min-height:44px;margin:9px 0 0;padding:9px}
 #savePreview #shareImage,#savePreview #shareImage[hidden]+a{color:#1d1914;background:var(--gold)}
 #savePreview #chooseSize{color:#c7d3e4;font-size:14px;border:0;background:none;margin:2px 0 0}
 #saveStatus:not(:empty){text-align:center;font-size:13px;line-height:1.6;color:var(--gold);margin-top:14px}
