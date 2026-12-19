@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060a13">
+<title>探索两万光年之外的星海 · 星海拾光</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<filter id="plateClarity" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+ <feGaussianBlur stdDeviation=".8" edgeMode="duplicate" result="soft"/>
+ <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.34" k3="-.34"/>
+</filter>
+<symbol id="ic-sound" viewBox="0 0 24 24"><path d="M2 10v4M6 6v12M10 3v18M14 8v8M18 5v14M22 10v4"/></symbol>
+<symbol id="ic-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="ic-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+<symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></symbol>
+<symbol id="ic-next" viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6"/></symbol>
+<symbol id="ic-back" viewBox="0 0 24 24"><path d="M21 12H3m6-6-6 6 6 6"/></symbol>
+<symbol id="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="ic-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="ic-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+<symbol id="ic-field" viewBox="0 0 36 36"><path d="M3 12V6q0-3 3-3h6m12 0h6q3 0 3 3v6m0 12v6q0 3-3 3h-6m-12 0H6q-3 0-3-3v-6"/><g fill="currentColor" stroke="none"><path d="M14 9q.8 7 6 7-5.2.7-6 7-.8-6.3-6-7 5.2 0 6-7M23 17q.7 5 4.5 5-3.8.7-4.5 5-.8-4.3-4.5-5 3.7 0 4.5-5"/><circle cx="24" cy="11" r="1.5"/><circle cx="11" cy="25" r="1.2"/></g></symbol>
+<symbol id="ic-stars" viewBox="0 0 24 24"><path d="m6 7 9-3 4 8-8 8-5-13"/><g fill="#171c29"><circle cx="6" cy="7" r="2.2"/><circle cx="15" cy="4" r="1.7"/><circle cx="19" cy="12" r="2.2"/><circle cx="11" cy="20" r="1.7"/></g></symbol>
+<symbol id="ic-distance" viewBox="0 0 24 24"><path d="M4 7V4h3m10 16h3v-3M4 4l16 16"/><path d="M17 3q0 4-4 4 4 0 4 4 0-4 4-4-4 0-4-4ZM6 14q0 3-3 3 3 0 3 3 0-3 3-3-3 0-3-3Z"/></symbol>
+<symbol id="ic-scope" viewBox="0 0 24 24"><path d="m3 11 14-8 4 8-16 4zm11-6 3 7M8 9l2 5m-7-1-2 1m11-1-5 8m5-8 5 8"/></symbol>
+<symbol id="ic-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="ic-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 19h2"/></symbol>
+<symbol id="ic-desktop" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+</defs></svg>
+<div id="app">
+<canvas id="sky"></canvas>
+<header>
+<button class="prev" id="journeyHome" data-page="0" aria-label="返回观测序章" hidden><i data-icon="back"></i></button>
+<div class="tools">
+<button class="export" aria-label="导出图片" title="导出图片" aria-haspopup="dialog" hidden><i data-icon="save"></i></button>
+<button id="music" aria-label="关闭音乐" aria-pressed="true" title="关闭音乐"><span id="wave"><b></b><b></b><b></b><b></b><b></b></span></button>
+<button id="full" aria-label="全屏" title="全屏"><i data-icon="expand"></i></button>
+<button id="about" aria-label="观测资料与来源" title="观测资料与来源"><i data-icon="info"></i></button>
+</div></header>
+<main>
+<section id="cover">
+<div class="nebula"><img src="medium.webp" alt=""></div>
+<div class="coverShade"></div>
+<div class="intro">
+<div class="kicker" aria-hidden="true"><span class="spark"></span></div>
+<h1>探索两万光年<br>之外的星海</h1>
+<button id="begin" class="primary"><i data-icon="scope"></i>开启观测<i data-icon="next"></i></button>
+</div>
+<button class="tag" aria-label="了解这片星团"><span class="ring"></span></button>
+</section>
+<section id="align" aria-labelledby="webbTitle" hidden>
+ <div class="webbStage">
+  <div class="scopeSpace">
+   <div class="scopeBox">
+    <div class="webbStill"><img src="jw.webp" alt="韦布空间望远镜三维模型渲染图" draggable="false"></div>
+   </div>
+   <button id="webbPoint" aria-label="了解韦布空间望远镜" aria-haspopup="dialog">
+    <svg class="pinLine" aria-hidden="true"><line/></svg>
+    <span class="pinDot" aria-hidden="true"></span>
+    <span class="pinLabel">了解韦布<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></span>
+   </button>
+  </div>
+ </div>
+ <div class="alignIntro">
+  <div class="kicker">JWST &nbsp; / &nbsp; 模拟观测</div>
+  <div id="webbCopy">
+   <h2 id="webbTitle">韦布空间望远镜</h2>
+   <p id="webbIntro">韦布在距地球约 150 万公里处收集红外光。红外光比可见光更容易穿过尘埃，让我们看见星云里的新生恒星。</p>
+  </div>
+  <button id="aim" class="primary"><i data-icon="scope"></i>对准韦斯特隆德 2</button>
+ </div>
+ <div id="firstLight" role="region" aria-label="韦斯特隆德 2 星团全景" tabindex="-1" hidden>
+  <div class="firstField">
+   <canvas id="firstDust" aria-hidden="true"></canvas>
+   <canvas id="firstPhoto" role="img" aria-label="韦布拍摄的韦斯特隆德 2。上方是密集的蓝白色恒星，左下方是橙红色云墙，右侧是粉色云丝。" width="1" height="1"></canvas>
+  </div>
+  <div class="firstWords">
+   <p>此刻，你看到的是韦斯特隆德&nbsp;2 <span>约两万年前的模样。</span></p>
+   <p>那时出发的星光，穿越万年，映入你的眼帘。</p>
+  </div>
+  <button id="firstNext" aria-label="继续，进入一束光的旅程">继续<i data-icon="next"></i></button>
+  <button id="firstBack" aria-label="返回韦布空间望远镜"><i data-icon="back"></i></button>
+  <button class="export" aria-label="导出图片" title="导出图片" aria-haspopup="dialog"><i data-icon="save"></i></button>
+ </div>
+</section>
+<section id="journey" aria-labelledby="lightTitle" hidden>
+<img id="arrivalPhoto" alt="" draggable="false">
+<div class="lightIntro">
+<h2 id="lightTitle"></h2>
+<p>一光年，是光在真空中奔赴一年的距离。</p>
+</div>
+<div id="pathway">
+<div id="birthplace"></div><div class="lightLine"></div>
+<div id="receiver"><i data-icon="focus"></i><div></div></div>
+<div id="signal"><b></b><div id="memory"></div></div>
+<div class="lightLabels"><span>韦斯特隆德 2</span><span>约 20,000 光年</span><span id="destination">地球附近</span></div>
+</div>
+<div id="lightTime">
+<div class="elapsed">星光已飞行 <output id="lightCount" for="lightRange">0</output> 年</div>
+<div class="history">
+<svg viewBox="0 0 44 44" aria-hidden="true">
+<g id="pot"><path d="M10 7h24l-2 7c6 10 5 19-5 24H17C7 33 6 24 12 14L10 7Zm2 7h20M9 23l5 4 5-4 5 4 5-4 6 4M10 31h24"/></g>
+<g id="grain"><path d="M22 39V11m0 5q-6-5 0-13 6 8 0 13Zm0 7Q12 23 11 13q9 1 11 10Zm0 10Q12 33 11 23q9 1 11 10Zm0-10q10 0 11-10-9 1-11 10Zm0 10q10 0 11-10-9 1-11 10Z"/></g>
+<g id="pyramid"><path d="m2 35 17-26 16 26H2Zm17-26 4 26m3-15 5-6 11 21h-7M9 25h12M13 18h7M6 30h16"/></g>
+<g id="today"><circle cx="22" cy="22" r="15"/><path d="M22 3v9m0 20v9M3 22h9m20 0h9M22 15l1.5 5.5L29 22l-5.5 1.5L22 29l-1.5-5.5L15 22l5.5-1.5Z"/></g>
+</svg>
+<div><small id="era"></small><div id="earthStory"></div></div>
+</div>
+</div>
+<div id="lightTools">
+<div class="lightControls">
+<div id="lightTrack">
+<div class="trackLine"><b></b><i style="left:50%"></i><i style="left:77.5%"></i></div>
+<input id="lightRange" type="range" min="0" max="20000" step="10" value="0" aria-label="星光已飞行的年数">
+<div class="axis"><span>两万年前</span><span>今天</span></div>
+</div>
+<div class="lightActions">
+<button id="lightPlay" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7 5l11 7-11 7Z" fill="currentColor" stroke-width="1"/></svg></button>
+<button id="lightSkip" aria-controls="lightEnd">跳过<i data-icon="next"></i></button>
+</div>
+</div>
+<small>科学示意 · 时间与距离已压缩</small>
+</div>
+<div id="lightEnd" hidden>
+ <div id="lightMessage" role="status" tabindex="-1"><strong></strong></div>
+ <button id="lightContinue" aria-describedby="lightMessage">探索星团<i data-icon="next"></i></button>
+</div>
+</section>
+<section id="explore" hidden>
+<div id="map"><div id="ambient" aria-hidden="true"></div><canvas id="motes" aria-hidden="true"></canvas><div id="voyage"><div id="plane"><img src="large.jpg" alt="韦斯特隆德 2 星团的韦布红外合成影像" draggable="false">
+<canvas id="detail" aria-hidden="true" hidden></canvas>
+<div id="nursery" hidden aria-hidden="true">
+<div class="region cluster"><i></i><span>大质量恒星</span></div>
+<div class="region wall"><i></i><span>被辐射雕刻的云墙</span></div>
+</div>
+</div></div></div>
+<canvas id="birthScene" hidden aria-hidden="true"></canvas>
+<div class="modes"><button id="guide">引导探索</button><button id="free">自由探索</button></div>
+<div class="zoom"><button id="zin" aria-label="放大"><i data-icon="plus"></i></button><button id="zout" aria-label="缩小"><i data-icon="minus"></i></button><button id="fit" aria-label="恢复全景"><i data-icon="focus"></i></button></div>
+<div class="panel story" aria-live="polite">
+<div class="kicker" id="progress"></div>
+<button id="dismiss" aria-label="收起讲解"><i data-icon="close"></i></button>
+<h2 id="storyTitle"></h2>
+<div class="insight" id="storyAnswer" hidden></div>
+<p id="storyText"></p>
+<button id="birthOpen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5Z"/></svg>看恒星如何诞生</button>
+<div id="birthControls" role="group" aria-label="恒星形成过程" hidden>
+  <button id="birthPlay" class="prev" aria-label="暂停演示"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+  <button data-phase="0">释放能量</button><button data-phase="1">挤压</button><button data-phase="2">收缩</button><button data-phase="3">诞生</button>
+</div>
+<div class="stepper"><button class="prev" id="storyBack" aria-label="上一处"><i data-icon="back"></i><span hidden>返回全景</span></button><div id="ticks"></div><button class="forward" id="storyNext"><span></span><i data-icon="next"></i></button></div>
+</div>
+<div id="freeHint"><span>轻触标记解读 · 轻触空白隐藏界面</span><button id="panorama">全景回看 <i data-icon="next"></i></button></div>
+</section>
+<section id="find" hidden>
+<div id="dwarfViews" class="modes" role="group" aria-label="观察褐矮星">
+<button id="seeOne" aria-pressed="true" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M5 14q7 1 14-5M7 18q5 0 12-4"/></svg>看一颗</button>
+<button id="seeGroup" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="13" r="4"/><circle cx="16" cy="7" r="3"/><circle cx="17" cy="17" r="2.5"/></svg>看一群</button>
+</div>
+<div id="diagram"><canvas role="img"></canvas><div id="diagramNote"></div></div>
+<div class="panel discover"><div class="kicker" id="discoveryNo"></div><div class="scienceText" aria-live="polite" aria-atomic="true"><h2></h2>
+<div class="insight" id="discoveryAnswer" hidden></div>
+<p></p><div id="fact"><span></span><button id="massLink" aria-haspopup="dialog" aria-label="木星的 10 倍，查看质量对比" hidden><span>木星的 10 倍。</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.5V13M10 8.5V13M13.5 6V13"/></svg></button></div></div>
+<div class="stepper"><button class="prev" id="dBack" aria-label="上一页"><i data-icon="back"></i></button><button class="primary" id="dNext"><span></span><i data-icon="next"></i></button></div></div>
+</section>
+<section id="end" aria-label="一颗熟悉的行星" tabindex="-1" hidden>
+ <canvas aria-hidden="true"></canvas>
+ <canvas id="cityLights" aria-hidden="true"></canvas>
+ <div id="verse" aria-live="polite" aria-atomic="true"><p></p></div>
+ <div id="epilogue" hidden><span>下一次，去看看散落在人间的星光。</span><small>未完待续</small></div>
+ <div id="filmTools">
+  <button class="prev export" aria-label="导出图片" title="导出图片" aria-haspopup="dialog"><i data-icon="save"></i></button>
+  <button class="prev" id="score" aria-label="关闭音乐" aria-pressed="true" title="关闭音乐"><i data-icon="sound"></i></button>
+  <button class="prev" id="hold" aria-label="暂停片尾"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button class="prev" id="replay" aria-label="重播片尾" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+  <button id="leave" aria-label="回到首页"><i data-icon="close"></i></button>
+ </div>
+</section>
+</main>
+<nav aria-label="观测章节">
+<button data-page="0"><span>01</span>观测序章</button>
+<button data-page="2"><span>02</span>星团探索</button>
+<button data-page="3"><span>03</span>星光背后</button>
+</nav>
+<div id="interlude" hidden>
+ <div class="question" role="status"><span class="spark"></span><span>云气聚在一起，</span><strong>都会变成恒星吗？</strong></div>
+ <button id="skip">跳过<i data-icon="next"></i></button>
+</div>
+<dialog><div class="sheet"><button id="close" aria-label="关闭"><i data-icon="close"></i></button><div id="details"></div></div></dialog>
+<template id="saveSheet">
+ <div class="saveSheet">
+  <h2>导出图片</h2>
+  <div id="sceneName"></div>
+  <button data-size="phone"><svg aria-hidden="true"><use href="#ic-phone"/></svg><span>手机壁纸<small>2160 × 4680 · JPG</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></button>
+  <button data-size="desktop"><svg aria-hidden="true"><use href="#ic-desktop"/></svg><span>电脑壁纸<small>3840 × 2160 · JPG</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></button>
+  <div id="original">
+   <a download="韦斯特隆德2-ESA-Webb-potm2512a.tif" href="韦斯特隆德2-ESA-Webb-potm2512a.tif"><svg aria-hidden="true"><use href="#ic-field"/></svg><span>原始影像<small>完整星团 · TIFF · 98.6 MB</small></span><svg aria-hidden="true"><use href="#ic-save"/></svg></a>
+   <a class="sourceLink" href="https://esawebb.org/media/archives/images/original/potm2512a.tif">从 ESA 官网下载原图 ↗</a>
+  </div>
+  <div role="status" id="saveStatus"></div>
+ </div>
+</template>
+<template id="webbInfo">
+ <article class="webbInfo">
+  <h2 id="webbInfoTitle">詹姆斯·韦布空间望远镜</h2>
+  <div lang="en">James Webb Space Telescope (JWST)</div>
+  <p>韦布于 2021 年 12 月 25 日升空，在距地球约 150 万公里处绕太阳运行。</p>
+  <div class="webbFact">
+   <svg viewBox="-20 -20 40 40" aria-hidden="true">
+    <g id="mirrorPetal" stroke-width="1.05"><path id="hexTile" d="M-2.1-3.64h4.2L4.2 0 2.1 3.64h-4.2L-4.2 0z" transform="translate(0 -7.28)"/><use href="#hexTile" y="-7.28"/><use href="#hexTile" x="6.3" y="-3.64"/></g>
+    <use href="#mirrorPetal" transform="rotate(60)"/><use href="#mirrorPetal" transform="rotate(120)"/><use href="#mirrorPetal" transform="rotate(180)"/><use href="#mirrorPetal" transform="rotate(240)"/><use href="#mirrorPetal" transform="rotate(300)"/>
+   </svg>
+   <div><h3>主镜为什么是金色的？</h3><p>18 块六边形镜片拼成直径约 6.5 米的主镜。镜片表面镀了一层薄薄的金，能更好地反射红外光。</p></div>
+  </div>
+  <div class="webbFact">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="m3 13 17-8 17 8-17 8zM3 17l17 8 17-8M3 21l17 8 17-8M3 25l17 8 17-8M3 29l17 8 17-8"/></svg>
+   <div><h3>银色薄膜有什么用？</h3><p>五层薄膜组成遮阳板，挡住阳光和热量。仪器保持低温，才能捕捉微弱的红外信号。</p></div>
+  </div>
+  <div class="webbFact">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 3c1 13 3 15 15 16-12 1-14 3-15 16-1-13-3-15-16-16C16 18 18 16 19 3Z"/><path d="M32 3v8m-4-4h8M7 29v7m-3.5-3.5h7"/></svg>
+   <div><h3>韦布看到了什么？</h3><p>在韦斯特隆德 2，韦布看到了许多刚开始发光的小恒星。有些还裹在孕育它们的气体和尘埃里。</p></div>
+  </div>
+  <form method="dialog"><button>返回观测<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-next"/></svg></button></form>
+ </article>
+</template>
+<template id="massComparison">
+<div class="massCompare">
+<div class="kicker">质量对比 · 以木星为单位</div>
+<h2>10 倍，为什么还不够？</h2>
+<p>要像太阳那样持续发光，通常至少需要约 75 个木星的质量。</p>
+<dl>
+ <dt>木星</dt><dd>1</dd><dd class="massBar" style="--mass:1"></dd>
+ <dt>韦布在星团中的观测示例</dt><dd>约 10</dd><dd class="massBar" style="--mass:10"></dd>
+ <dt>恒星的最低质量</dt><dd>约 75</dd><dd class="massBar" style="--mass:75"></dd>
+</dl>
+<p>恒星的核心把氢变成氦，释放能量，这叫氢聚变。褐矮星的质量太小，核心不够热，无法维持这个过程。</p>
+</div>
+</template>
+<template id="summary"><div class="kicker">WESTERLUND 2</div><h2>韦斯特隆德 2</h2>
+<p>韦斯特隆德 2 位于船底座的古姆 29 星云中，距地球约两万光年，直径约 6 至 13 光年。</p><p>这里是一座忙碌的恒星育婴室。新生恒星释放的巨大能量塑造着周围的星云，也推动着更多恒星的形成。</p><button class="primary" data-page="2">探索星团<i data-icon="next"></i></button></template>
+<template id="sources"><div class="kicker">FIELD NOTES</div><h2>观测资料</h2>
+<h3>解说原文</h3>
+<p>「星团探索」与「星光背后」的解说根据下文精简改写。</p>
+<p>第 4 处介绍整幅影像中的新生恒星。原图说明没有标出哪些星点是刚开始发光的恒星。</p>
+<a href="https://mp.weixin.qq.com/s/JUpF77i1UkJ6pYMrQLofQg">两万光年外的恒星摇篮 | 韦布镜头下璀璨的韦斯特隆德2星团 ↗</a>
+<h3>韦斯特隆德 2 · 船底座</h3>
+<p>星团位于古姆 29 星云，距地球约 2 万光年，直径约 6 至 13 光年。图像视场约 2.12′ × 2.14′。韦布观测项目为 EWOCS #3523。</p>
+<p>封面为旋转取景后的星团影像局部。探索使用韦布的真实红外合成影像，颜色来自波段映射。影像边缘渐隐至装饰星空，外围光晕、星尘与镜头视差为界面效果。</p>
+<h3>观测影像与版权</h3>
+<a href="https://esawebb.org/images/potm2512a/">ESA · 韦布 NIRCam 和 MIRI ↗</a>
+<p>网页影像由官方 4125 × 4175 像素的 TIFF 制作，显示时适度调整对比度、色彩与锐度。可查看原图对照。</p>
+<a href="https://esawebb.org/media/archives/images/original/potm2512a.tif">ESA · 全尺寸原图（TIFF，98.6 MB）↗</a>
+<p>2025 年 12 月 19 日发布。11 个波段，覆盖 1.15 至 11 微米。</p><small>ESA/Webb, NASA & CSA, V. Almendros-Abad, M. Guarcello, K. Monsch, and the EWOCS team.</small>
+<h3>观测原理与示意</h3>
+<p>「恒星如何诞生」从韦布影像过渡到局部示意，展示恒星形成的一种可能过程。图中的光流、云气运动和新生恒星均为示意。强烈的辐射和恒星风也可能吹散云气，阻碍恒星形成。</p>
+<a href="https://science.nasa.gov/mission/webb/science-overview/science-explainers/webbs-star-formation-discoveries/">NASA · 大质量恒星怎样影响周围的云气 ↗</a>
+<a href="https://science.nasa.gov/universe/stars/">NASA · 从气体云到恒星 ↗</a>
+<p>星团距地球约两万光年，星光在途中度过约两万年。小画框代表光携带的影像信息。时间轴上的地球历史节点用来感受时间跨度，年代取近似值。“今天”指韦布接收到星光的观测时代。</p>
+<a href="https://science.nasa.gov/exoplanets/what-is-a-light-year/">NASA · 光年与回望时间 ↗</a>
+<a href="https://humanorigins.si.edu/evidence/behavior">史密森尼学会 · 早期陶器 ↗</a>
+<a href="https://humanorigins.si.edu/human-characteristics/humans-change-world">史密森尼学会 · 农耕与定居 ↗</a>
+<a href="https://egymonuments.gov.eg/en/monuments/the-great-pyramid">埃及旅游和文物部 · 胡夫金字塔 ↗</a>
+<p>韦布绕日地 L2 点运行。对准过程为交互示意，未连接实时设备。研究发现中的天体为示意，未标定单个褐矮星或星周盘的位置。</p>
+<a href="https://science.nasa.gov/3d-resources/james-webb-space-telescope-a/">NASA / GSFC · 韦布模型（简化渲染） ↗</a>
+<a href="https://science.nasa.gov/mission/webb/">NASA · 韦布空间望远镜任务简介 ↗</a>
+<a href="https://science.nasa.gov/asset/webb/webbs-orbit-at-sun-earth-lagrange-point-2-l2/">NASA · 韦布的轨道 ↗</a>
+<a href="https://science.nasa.gov/mission/webb/webbs-mirrors/">NASA · 韦布的镀金主镜 ↗</a>
+<a href="https://science.nasa.gov/mission/webb/webbs-sunshield/">NASA · 五层遮阳板 ↗</a>
+<a href="https://science.nasa.gov/mission/webb/faqs-full/">NASA · 为什么用红外光观测恒星的诞生 ↗</a>
+<a href="https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-are-webbs-full-color-images-made/">NASA · 红外图像的颜色 ↗</a>
+<a href="https://science.nasa.gov/asset/webb/webbs-diffraction-spikes/">NASA · 衍射星芒 ↗</a>
+<a href="https://science.nasa.gov/universe/stars/types/">NASA · 恒星与褐矮星 ↗</a>
+<a href="https://www.jpl.nasa.gov/news/a-cosmic-identity-crisis/">NASA / JPL · 恒星维持氢聚变所需的质量 ↗</a>
+<p>褐矮星的质量不足以让核心持续发生氢聚变。它们仍会向外散热，韦布能探测到这些红外光。</p>
+<p>约 10 倍木星质量是韦布原图说明中提到的低质量天体示例。不同褐矮星的质量各不相同。研究团队通过多个红外波段筛选候选天体，个体身份仍需进一步确认。</p>
+<a href="https://arxiv.org/abs/2609.01880">EWOCS 研究团队 · 韦斯特隆德 2 中的低质量天体 ↗</a>
+<a href="https://science.nasa.gov/exoplanets/how-do-planets-form/">NASA · 行星如何形成 ↗</a>
+<p>片尾以地球夜景为底图。星座轮廓依据星表分别绘制，画面中的相对位置为艺术构图。</p>
+<a href="https://geo.datav.aliyun.com/areas_v3/bound/100000.json">阿里云 DataV GeoAtlas · 中国轮廓（简化示意） ↗</a>
+<a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Earth Observatory · Black Marble 2016 ↗</a>
+<small>Joshua Stevens, NASA Earth Observatory. Suomi NPP VIIRS data from Miguel Román, NASA GSFC.</small>
+<a href="https://github.com/ofrohn/d3-celestial">D3-Celestial · 星座连线坐标 ↗</a>
+<details><summary>字体与数据许可</summary><pre>@@LICENSE@@</pre></details></template>
+</div>
+<script src="motion.js"></script><script src="china.js"></script><script src="ending.js"></script><script src="webb.js"></script><script src="journey.js"></script><script src="formation.js"></script><script src="lessons.js"></script><script src="app.js"></script><script src="export.js"></script></body></html>

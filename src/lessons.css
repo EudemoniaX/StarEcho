@@ -1,0 +1,96 @@
+/* Give questions and conclusions the same visual rhythm across chapters. */
+@keyframes readIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.ask,.insight span{display:block;animation:readIn .78s ease both;text-wrap:balance}
+.scienceText .ask>span{display:inline-block}
+.insight{font-size:clamp(17px,1.38vw,22px);color:#ffdda3;line-height:1.6;letter-spacing:.01em;margin-bottom:.65em}
+.insight span{display:flex;align-items:baseline;gap:.5em;animation:readIn .48s .24s ease-out both}
+.insight span:before{content:"";width:.82em;height:.82em;flex:none;background:currentColor;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+#lightTitle{font-size:clamp(22px,min(3.9vw,4.7vh),53px);letter-spacing:.05em}
+#lightEnd{letter-spacing:.055em;font-size:clamp(21px,min(5.7vw,4.4vh),50px)}
+#lightEnd strong{display:block;color:#ffdda3;font-weight:500}
+#journey.arrival #lightEnd strong{animation:appear var(--quote-fade) var(--quote-delay) both}
+#storyTitle .ask{font-size:min(1em,2.35vw);letter-spacing:.01em}
+#dismiss{z-index:1}
+#storyAnswer{font-size:17px}
+.forming .story:has(#storyAnswer:not([hidden])) #storyText{min-height:0}
+@media(min-width:920px) and (orientation:landscape) and (min-height:621px){
+ .story:has(#storyAnswer:not([hidden])),.forming .story{min-width:366px}
+}
+#find .scienceText h2{font-size:clamp(23px,2.52vw,37px);letter-spacing:.01em;margin:10px 0 14px}
+#find #fact{color:#d3daeb;border-left-color:#b2c5dd70;line-height:1.78;margin:0}
+@media(orientation:landscape) and (max-width:1000px){
+ #find .discover{width:37%;left:5%}
+ #find #diagram{width:50%}
+ #storyTitle .ask{font-size:22px}
+}
+@media(max-aspect-ratio:1/1){
+ #lightTitle{font-size:clamp(22px,6.42vw,40px)}
+ #lightTitle .ask{max-width:12em;margin:auto}
+ #storyTitle .ask{font-size:clamp(19px,5.5vw,32px)}
+ #find .scienceText h2{font-size:clamp(20px,5.7vw,32px);margin:6px 0 9px}
+ #storyAnswer,#discoveryAnswer{font-size:clamp(15px,1.92vh,19px);margin-bottom:.5em}
+ #find #fact{font-size:clamp(13px,1.7vh,17px);line-height:1.65;padding-left:12px}
+}
+@media(orientation:portrait) and (max-height:690px){
+ #lightTitle{font-size:clamp(15px,4.9vw,23px);letter-spacing:0}
+ #lightTitle .ask{max-width:none}
+ #find .scienceText h2{margin:0 0 6px;font-size:clamp(18px,5.3vw,23px)}
+ #find .scienceText p,#find #fact{font-size:13px;letter-spacing:.015em;line-height:1.55}
+ #storyAnswer,#discoveryAnswer{font-size:14px;line-height:1.5;margin-bottom:6px}
+ #storyText{font-size:13px;line-height:1.55;margin-bottom:6px}
+ .forming #storyText{font-size:13px;line-height:1.7}
+}
+@media(orientation:landscape) and (max-height:620px){
+ #find .discover{left:4.5%;width:39%;top:50%}
+ #find .scienceText h2{font-size:clamp(16px,min(3vw,5.4vh),23px);letter-spacing:0;margin:3px 0 5px}
+ #find #fact,#find .scienceText p{font-size:clamp(12px,3.35vh,14px);line-height:1.45;letter-spacing:.015em}
+ #find #fact{padding-left:9px}
+ #storyTitle .ask{font-size:clamp(16px,2.8vw,22px)}
+ #storyAnswer,#discoveryAnswer{font-size:clamp(14px,3.65vh,15px);line-height:1.5;letter-spacing:0;margin-bottom:5px}
+}
+@media(orientation:landscape) and (max-height:425px){
+ #lightTitle{font-size:clamp(15px,4.8vh,20px);letter-spacing:0}
+ #find .scienceText p{margin:3px 0 5px}
+ #find .discover .stepper{margin-top:5px}
+}
+@media(orientation:landscape) and (max-width:620px), (orientation:landscape) and (max-height:354px){
+ #explore #dismiss{top:4px;right:1px;width:34px;height:34px}
+ #explore #dismiss svg{width:16px}
+ #explore:not(.forming) #storyTitle .ask{font-size:min(15px,2.63vw)}
+ #find .scienceText h2{font-size:15px}
+ #find .discover{width:41%}
+ #storyAnswer,#discoveryAnswer{font-size:13px;line-height:1.35;margin-bottom:4px}
+}
+
+/* Give the nursery a full-height field beside the explanation. */
+@media(orientation:landscape){
+ #nursery{container-type:inline-size}
+ .region.cluster span:before{width:3.45cqw}
+ .region.wall span:before{width:1.8cqw}
+ #explore:has(#nursery:not([hidden])) .story{
+   bottom:calc((100% + var(--foot) - var(--head))/2);transform:translateY(50%);
+   background:linear-gradient(120deg,#050b19f0,#080f20d6)
+ }
+ #explore:has(#nursery:not([hidden])):after{
+   background:linear-gradient(#020716d9,transparent 16%,transparent 77%,#030710ed 96%),
+     linear-gradient(90deg,#02071666,transparent 57%)
+ }
+ #map:before{
+   content:"";position:absolute;inset:-12%;pointer-events:none;
+   background:url(medium.webp) 48% 24% / cover;
+   filter:blur(22px) saturate(1.2);opacity:0;transition:opacity 1s;
+   mask-image:linear-gradient(100deg,#0004,#000a 45%,#0008)
+ }
+ #map:has(#nursery:not([hidden])):before{opacity:.72}
+}
+@media(orientation:landscape) and (min-height:621px){
+ #explore.forming .story{width:clamp(340px,30vw,456px)}
+}
+@media(orientation:landscape) and (max-width:780px) and (min-height:576px){
+ #explore:has(#nursery:not([hidden])) .zoom{right:2vw;top:43%}
+ .region span{font-size:10px;padding:4px 6px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .ask,.insight span,#journey.arrival #lightEnd strong{animation:none!important;opacity:1}
+}
